@@ -1,0 +1,404 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-emerald: #1a4d3e;
+    --color-gold: #d4af37;
+    --color-ivory: #fcfbf7;
+    --color-charcoal: #222222;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    @apply bg-brand-ivory text-brand-charcoal min-h-screen flex flex-col antialiased overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4, .font-serif-heading {
+    font-family: 'Playfair Display', Cormorant, Georgia, serif;
+  }
+
+  /* Accessible focus indicators across interactive elements */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply outline-none ring-2 ring-brand-gold ring-offset-2 ring-offset-brand-ivory;
+  }
+}
+
+/* Reduced motion preference override */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer utilities {
+  /* Utility class for subtle golden borders */
+  .border-gold-subtle {
+    border-color: rgba(212, 175, 55, 0.3);
+  }
+}
+
+/* =============================================================
+   SCROLL REVEAL ANIMATIONS — Editorial & Luxury Easing
+   ============================================================= */
+
+.scroll-reveal {
+  transition-property: opacity, transform, filter, clip-path;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter, clip-path;
+  perspective: 1000px;
+}
+
+/* --- 3D Fade Up (Signature Editorial) --- */
+.scroll-reveal--fade-up-3d {
+  opacity: 0;
+  transform: perspective(1000px) rotateX(10deg) translateY(50px) scale(0.96);
+  filter: blur(4px);
+}
+.scroll-reveal--fade-up-3d.scroll-reveal--visible {
+  opacity: 1;
+  transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* --- Drape Reveal (Silk Unroll) --- */
+.scroll-reveal--reveal-drape {
+  opacity: 0;
+  transform: perspective(1000px) rotateX(12deg) translateY(40px) scale(0.97);
+  filter: blur(4px);
+}
+.scroll-reveal--reveal-drape.scroll-reveal--visible {
+  opacity: 1;
+  transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* --- Flip Up (Luxury Card Tilt) --- */
+.scroll-reveal--flip-up {
+  opacity: 0;
+  transform: perspective(800px) rotateX(-16deg) translateY(45px);
+}
+.scroll-reveal--flip-up.scroll-reveal--visible {
+  opacity: 1;
+  transform: perspective(800px) rotateX(0deg) translateY(0);
+}
+
+/* --- Zoom Out Enter (Cinematic Focus) --- */
+.scroll-reveal--zoom-out-enter {
+  opacity: 0;
+  transform: scale(1.08) translateY(20px);
+  filter: blur(8px);
+}
+.scroll-reveal--zoom-out-enter.scroll-reveal--visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  filter: blur(0);
+}
+
+/* --- Fade Up --- */
+.scroll-reveal--fade-up {
+  opacity: 0;
+  transform: translateY(45px);
+  filter: blur(3px);
+}
+.scroll-reveal--fade-up.scroll-reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* --- Fade Down --- */
+.scroll-reveal--fade-down {
+  opacity: 0;
+  transform: translateY(-45px);
+  filter: blur(3px);
+}
+.scroll-reveal--fade-down.scroll-reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* --- Fade Left --- */
+.scroll-reveal--fade-left {
+  opacity: 0;
+  transform: perspective(1000px) rotateY(-8deg) translateX(-60px);
+}
+.scroll-reveal--fade-left.scroll-reveal--visible {
+  opacity: 1;
+  transform: perspective(1000px) rotateY(0deg) translateX(0);
+}
+
+/* --- Fade Right --- */
+.scroll-reveal--fade-right {
+  opacity: 0;
+  transform: perspective(1000px) rotateY(8deg) translateX(60px);
+}
+.scroll-reveal--fade-right.scroll-reveal--visible {
+  opacity: 1;
+  transform: perspective(1000px) rotateY(0deg) translateX(0);
+}
+
+/* --- Scale In --- */
+.scroll-reveal--scale-in {
+  opacity: 0;
+  transform: scale(0.88) translateY(20px);
+}
+.scroll-reveal--scale-in.scroll-reveal--visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* --- Blur In --- */
+.scroll-reveal--blur-in {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(25px);
+}
+.scroll-reveal--blur-in.scroll-reveal--visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+/* --- Clip Up (Wipe Reveal) --- */
+.scroll-reveal--clip-up {
+  opacity: 0;
+  transform: perspective(1000px) translateY(50px) scale(0.96);
+  filter: blur(4px);
+}
+.scroll-reveal--clip-up.scroll-reveal--visible {
+  opacity: 1;
+  transform: perspective(1000px) translateY(0) scale(1);
+  filter: blur(0);
+}
+
+
+/* =============================================================
+   PAGE TRANSITIONS — Silk & Gold Atelier Curtain Wipe
+   ============================================================= */
+
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: linear-gradient(135deg, #12382d 0%, #1a4d3e 50%, #2a6b57 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: transform 0.45s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.3s ease;
+  box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.page-curtain--curtain-in {
+  opacity: 1;
+  transform: translateY(0%);
+  pointer-events: auto;
+}
+
+.page-curtain--curtain-out {
+  opacity: 1;
+  transform: translateY(-100%);
+  pointer-events: auto;
+}
+
+.page-curtain__gold-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #9b7e1e 0%, #d4af37 50%, #f4ebcb 75%, #9b7e1e 100%);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.8);
+}
+
+.page-curtain__content {
+  text-align: center;
+  animation: fadeInPulse 0.4s ease forwards;
+}
+
+@keyframes fadeInPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.page-content {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease, filter 0.45s ease;
+}
+
+.page-content--curtain-in {
+  transform: scale(0.97) translateY(-15px);
+  opacity: 0.5;
+  filter: blur(4px);
+}
+
+.page-content--curtain-out {
+  animation: pageContentReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pageContentReveal {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(4deg) translateY(30px) scale(0.97);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+
+
+/* =============================================================
+   CUSTOM CURSOR — Loom & Thread
+   ============================================================= */
+
+/* Hide default cursor on non-touch devices */
+@media (hover: hover) and (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
+
+/* Trail canvas */
+.custom-cursor__trail {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+}
+
+/* Inner dot — the "needle" */
+.custom-cursor__dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d4af37;
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.2s, height 0.2s, background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 6px rgba(212, 175, 55, 0.5);
+}
+
+.custom-cursor__dot--hover {
+  width: 12px;
+  height: 12px;
+  background: #1a4d3e;
+  box-shadow: 0 0 12px rgba(26, 77, 62, 0.5);
+}
+
+.custom-cursor__dot--click {
+  width: 6px;
+  height: 6px;
+  background: #ffffff;
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.8);
+}
+
+.custom-cursor__dot--text {
+  width: 3px;
+  height: 20px;
+  border-radius: 2px;
+  background: #1a4d3e;
+  box-shadow: none;
+}
+
+/* Outer ring — the "loom ring" */
+.custom-cursor__ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid rgba(212, 175, 55, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: width 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+              height 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+              border-color 0.3s,
+              background 0.3s,
+              opacity 0.3s;
+}
+
+.custom-cursor__ring--hover {
+  width: 56px;
+  height: 56px;
+  border-color: rgba(26, 77, 62, 0.4);
+  background: rgba(26, 77, 62, 0.06);
+}
+
+.custom-cursor__ring--click {
+  width: 32px;
+  height: 32px;
+  border-color: rgba(212, 175, 55, 0.8);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.custom-cursor__ring--text {
+  width: 44px;
+  height: 44px;
+  border-color: rgba(26, 77, 62, 0.25);
+  border-style: dashed;
+}
+
+/* Decorative loom spokes inside ring */
+.custom-cursor__spoke {
+  position: absolute;
+  background: rgba(212, 175, 55, 0.25);
+  border-radius: 1px;
+  transition: opacity 0.3s;
+}
+
+.custom-cursor__spoke--1 {
+  width: 100%;
+  height: 1px;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.custom-cursor__spoke--2 {
+  width: 1px;
+  height: 100%;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+.custom-cursor__ring--hover .custom-cursor__spoke,
+.custom-cursor__ring--text .custom-cursor__spoke {
+  opacity: 0;
+}
+
+.custom-cursor__ring--click .custom-cursor__spoke {
+  background: rgba(212, 175, 55, 0.5);
+}
